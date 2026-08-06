@@ -1,0 +1,13 @@
+name: halo-s1
+description: |-
+  Halo Lifecycle — segment 1 (Discovery).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: s1-deep-research-0
+    command: deep-research
+    output_type: document
+  - id: s1-discovery-brief-1
+    command: discovery-brief
+    output_type: document

@@ -1,0 +1,13 @@
+name: halo-s3
+description: |-
+  Halo Lifecycle — segment 3 (Backlog).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: s3-draft-stories-0
+    command: draft-stories
+    output_type: document
+  - id: s3-draft-test-cases-1
+    command: draft-test-cases
+    output_type: document

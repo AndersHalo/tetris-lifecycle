@@ -1,0 +1,13 @@
+name: halo-s2
+description: |-
+  Halo Lifecycle — segment 2 (Scope & Vision).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: s2-roadmap-build-0
+    command: roadmap-build
+    output_type: document
+  - id: s2-design-os-1
+    command: design-os
+    output_type: design

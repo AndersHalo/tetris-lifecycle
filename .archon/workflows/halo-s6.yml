@@ -1,0 +1,17 @@
+name: halo-s6
+description: |-
+  Halo Lifecycle — segment 6 (Post-Release).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: s6-retro-synthesis-0
+    command: retro-synthesis
+    output_type: document
+  - id: s6-dataviz-1
+    command: dataviz
+    output_type: report
+  - id: s6-advance-stage-2
+    bash: |-
+      # deterministic tool: dt_advance_stage
+      echo "run tool: dt_advance_stage"
