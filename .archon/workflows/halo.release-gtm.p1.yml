@@ -1,0 +1,23 @@
+name: halo.release-gtm.p1
+description: |-
+  Halo Lifecycle — Release & GTM (part 1).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: release-gtm/deploy
+    bash: |-
+      # deterministic tool: dt_deploy
+      echo "run tool: dt_deploy"
+    output_type: release
+  - id: release-gtm/release-notes
+    depends_on:
+      - release-gtm/deploy
+    prompt: |-
+      Run the "release-notes" Action of this lifecycle.
+      Follow the `release-notes` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `release-notes` artifact (Document).
+      Owner role: Tech Writer (`tech-writer`).
+    skills:
+      - release-notes
+    output_type: document

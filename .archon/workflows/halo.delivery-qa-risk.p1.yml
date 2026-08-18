@@ -1,11 +1,11 @@
-name: halo-s4
+name: halo.delivery-qa-risk.p1
 description: |-
-  Halo Lifecycle — segment 4 (Delivery, QA & Risk).
+  Halo Lifecycle — Delivery, QA & Risk (part 1).
   Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
 provider: claude
 model: sonnet
 nodes:
-  - id: s4-verify-1
+  - id: delivery-qa-risk/verify
     bash: |-
       # deterministic tool: dt_verify
       echo "run tool: dt_verify"

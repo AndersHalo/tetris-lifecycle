@@ -1,0 +1,27 @@
+name: halo.scope-vision.p1
+description: |-
+  Halo Lifecycle — Scope & Vision (part 1).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: scope-vision/roadmap-build
+    prompt: |-
+      Run the "roadmap-build" Action of this lifecycle.
+      Follow the `roadmap-build` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `roadmap` artifact (Document).
+      Owner role: PO (`po`).
+    skills:
+      - roadmap-build
+    output_type: document
+  - id: scope-vision/design-os
+    depends_on:
+      - scope-vision/roadmap-build
+    prompt: |-
+      Run the "design-os" Action of this lifecycle.
+      Follow the `design-os` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `design-system` artifact (Design).
+      Owner role: Designer (`designer`).
+    skills:
+      - design-os
+    output_type: design

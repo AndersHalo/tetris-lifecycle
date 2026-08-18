@@ -1,0 +1,31 @@
+name: halo.post-release.p1
+description: |-
+  Halo Lifecycle — Post-Release (part 1).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: post-release/retro-synthesis
+    depends_on:
+      - post-release/dataviz
+    prompt: |-
+      Run the "retro-synthesis" Action of this lifecycle.
+      Follow the `retro-synthesis` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `retro` artifact (Document).
+      Owner role: PO (`po`).
+    skills:
+      - retro-synthesis
+    output_type: document
+  - id: post-release/dataviz
+    prompt: |-
+      Run the "dataviz" Action of this lifecycle.
+      Follow the `dataviz` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `metrics-board` artifact (Report).
+      Owner role: AI (`ai`).
+    skills:
+      - dataviz
+    output_type: report
+  - id: post-release/advance-stage
+    bash: |-
+      # deterministic tool: dt_advance_stage
+      echo "run tool: dt_advance_stage"

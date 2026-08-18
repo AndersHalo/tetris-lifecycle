@@ -1,0 +1,17 @@
+name: halo.ws.risk.cron
+description: |-
+  Halo Lifecycle — workstream "Risk", trigger group "cron".
+  The trigger itself is dispatched externally (cron → .github/workflows; event → Motor outbox).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: risk/risk-register-review
+    prompt: |-
+      Run the "risk-register-review" Action of this lifecycle.
+      Follow the `risk-register-review` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `risk-register` artifact (Report).
+      Owner role: PM (`pm`).
+    skills:
+      - risk-register-review
+    output_type: report
