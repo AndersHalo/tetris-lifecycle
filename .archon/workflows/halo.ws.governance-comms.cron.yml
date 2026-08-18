@@ -1,0 +1,17 @@
+name: halo.ws.governance-comms.cron
+description: |-
+  Halo Lifecycle — workstream "Governance & Comms", trigger group "cron".
+  The trigger itself is dispatched externally (cron → .github/workflows; event → Motor outbox).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: governance-comms/status-report
+    prompt: |-
+      Run the "status-report" Action of this lifecycle.
+      Follow the `status-report` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `status-report` artifact (Report).
+      Owner role: PM (`pm`).
+    skills:
+      - status-report
+    output_type: report

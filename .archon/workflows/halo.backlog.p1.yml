@@ -1,0 +1,27 @@
+name: halo.backlog.p1
+description: |-
+  Halo Lifecycle — Backlog (part 1).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: backlog/draft-stories
+    prompt: |-
+      Run the "draft-stories" Action of this lifecycle.
+      Follow the `draft-stories` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `user-stories` artifact (Document).
+      Owner role: BA (`ba`).
+    skills:
+      - draft-stories
+    output_type: document
+  - id: backlog/draft-test-cases
+    depends_on:
+      - backlog/draft-stories
+    prompt: |-
+      Run the "draft-test-cases" Action of this lifecycle.
+      Follow the `draft-test-cases` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `test-plan` artifact (Document).
+      Owner role: QA (`qa`).
+    skills:
+      - draft-test-cases
+    output_type: document

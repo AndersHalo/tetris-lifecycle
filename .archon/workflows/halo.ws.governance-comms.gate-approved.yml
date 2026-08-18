@@ -1,0 +1,17 @@
+name: halo.ws.governance-comms.gate-approved
+description: |-
+  Halo Lifecycle — workstream "Governance & Comms", trigger group "gate-approved".
+  The trigger itself is dispatched externally (cron → .github/workflows; event → Motor outbox).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: governance-comms/stakeholder-update
+    prompt: |-
+      Run the "stakeholder-update" Action of this lifecycle.
+      Follow the `stakeholder-update` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `stakeholder-update` artifact (Document).
+      Owner role: PM (`pm`).
+    skills:
+      - stakeholder-update
+    output_type: document

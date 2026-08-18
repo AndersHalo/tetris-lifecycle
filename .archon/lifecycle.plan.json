@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "template": {
+    "key": "halo",
+    "version": 1
+  },
+  "steps": [
+    {
+      "kind": "archon",
+      "id": "discovery/p1",
+      "stage": "discovery",
+      "part": "p1",
+      "file": "halo.discovery.p1.yml",
+      "produces": [
+        "research-log",
+        "discovery-brief"
+      ],
+      "consumes": [
+        "research-log"
+      ]
+    },
+    {
+      "kind": "gate",
+      "id": "discovery/gate",
+      "stage": "discovery",
+      "approver": "po",
+      "validates": [
+        {
+          "artifact": "research-log",
+          "required": true
+        },
+        {
+          "artifact": "discovery-brief",
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "archon",
+      "id": "scope-vision/p1",
+      "stage": "scope-vision",
+      "part": "p1",
+      "file": "halo.scope-vision.p1.yml",
+      "produces": [
+        "roadmap",
+        "design-system"
+      ],
+      "consumes": []
+    },
+    {
+      "kind": "gate",
+      "id": "scope-vision/gate",
+      "stage": "scope-vision",
+      "approver": "po",
+      "validates": [
+        {
+          "artifact": "roadmap",
+          "required": true
+        },
+        {
+          "artifact": "design-system",
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "archon",
+      "id": "backlog/p1",
+      "stage": "backlog",
+      "part": "p1",
+      "file": "halo.backlog.p1.yml",
+      "produces": [
+        "user-stories",
+        "test-plan"
+      ],
+      "consumes": [
+        "user-stories"
+      ]
+    },
+    {
+      "kind": "human-task",
+      "id": "backlog/hi-fi-design",
+      "stage": "backlog",
+      "produces": [
+        "hi-fi-mocks"
+      ],
+      "consumes": [
+        "user-stories"
+      ]
+    },
+    {
+      "kind": "gate",
+      "id": "backlog/gate",
+      "stage": "backlog",
+      "approver": "po",
+      "validates": [
+        {
+          "artifact": "user-stories",
+          "required": true
+        },
+        {
+          "artifact": "test-plan",
+          "required": true
+        },
+        {
+          "artifact": "hi-fi-mocks",
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "human-task",
+      "id": "delivery-qa-risk/implement-feature",
+      "stage": "delivery-qa-risk",
+      "produces": [
+        "pull-request"
+      ],
+      "consumes": []
+    },
+    {
+      "kind": "archon",
+      "id": "delivery-qa-risk/p1",
+      "stage": "delivery-qa-risk",
+      "part": "p1",
+      "file": "halo.delivery-qa-risk.p1.yml",
+      "produces": [
+        "verification-report"
+      ],
+      "consumes": [
+        "pull-request"
+      ]
+    },
+    {
+      "kind": "gate",
+      "id": "delivery-qa-risk/gate",
+      "stage": "delivery-qa-risk",
+      "approver": "tech-lead",
+      "validates": [
+        {
+          "artifact": "pull-request",
+          "required": true
+        },
+        {
+          "artifact": "verification-report",
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "archon",
+      "id": "release-gtm/p1",
+      "stage": "release-gtm",
+      "part": "p1",
+      "file": "halo.release-gtm.p1.yml",
+      "produces": [
+        "release",
+        "release-notes"
+      ],
+      "consumes": [
+        "release"
+      ]
+    },
+    {
+      "kind": "gate",
+      "id": "release-gtm/gate",
+      "stage": "release-gtm",
+      "approver": "po",
+      "validates": [
+        {
+          "artifact": "release",
+          "required": true
+        },
+        {
+          "artifact": "release-notes",
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "archon",
+      "id": "post-release/p1",
+      "stage": "post-release",
+      "part": "p1",
+      "file": "halo.post-release.p1.yml",
+      "produces": [
+        "retro",
+        "metrics-board"
+      ],
+      "consumes": [
+        "metrics-board"
+      ]
+    },
+    {
+      "kind": "gate",
+      "id": "post-release/gate",
+      "stage": "post-release",
+      "approver": "po",
+      "validates": [
+        {
+          "artifact": "retro",
+          "required": true
+        },
+        {
+          "artifact": "metrics-board",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "governance-comms/cron",
+      "file": "halo.ws.governance-comms.cron.yml",
+      "trigger": "cron"
+    },
+    {
+      "id": "governance-comms/gate-approved",
+      "file": "halo.ws.governance-comms.gate-approved.yml",
+      "trigger": "gate-approved"
+    },
+    {
+      "id": "risk/cron",
+      "file": "halo.ws.risk.cron.yml",
+      "trigger": "cron"
+    },
+    {
+      "id": "finance/cron",
+      "file": "halo.ws.finance.cron.yml",
+      "trigger": "cron"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "research-log",
+      "type": "Document",
+      "path": "artifacts/research-log"
+    },
+    {
+      "name": "discovery-brief",
+      "type": "Document",
+      "path": "artifacts/discovery-brief"
+    },
+    {
+      "name": "roadmap",
+      "type": "Document",
+      "path": "artifacts/roadmap"
+    },
+    {
+      "name": "design-system",
+      "type": "Design",
+      "path": "artifacts/design-system"
+    },
+    {
+      "name": "user-stories",
+      "type": "Document",
+      "path": "artifacts/user-stories"
+    },
+    {
+      "name": "test-plan",
+      "type": "Document",
+      "path": "artifacts/test-plan"
+    },
+    {
+      "name": "hi-fi-mocks",
+      "type": "Design",
+      "path": "artifacts/hi-fi-mocks"
+    },
+    {
+      "name": "pull-request",
+      "type": "PR",
+      "path": "artifacts/pull-request"
+    },
+    {
+      "name": "verification-report",
+      "type": "Report",
+      "path": "artifacts/verification-report"
+    },
+    {
+      "name": "release",
+      "type": "Release",
+      "path": "artifacts/release"
+    },
+    {
+      "name": "release-notes",
+      "type": "Document",
+      "path": "artifacts/release-notes"
+    },
+    {
+      "name": "retro",
+      "type": "Document",
+      "path": "artifacts/retro"
+    },
+    {
+      "name": "metrics-board",
+      "type": "Report",
+      "path": "artifacts/metrics-board"
+    },
+    {
+      "name": "status-report",
+      "type": "Report",
+      "path": "artifacts/status-report"
+    },
+    {
+      "name": "stakeholder-update",
+      "type": "Document",
+      "path": "artifacts/stakeholder-update"
+    },
+    {
+      "name": "risk-register",
+      "type": "Report",
+      "path": "artifacts/risk-register"
+    },
+    {
+      "name": "budget-report",
+      "type": "Report",
+      "path": "artifacts/budget-report"
+    }
+  ]
+}

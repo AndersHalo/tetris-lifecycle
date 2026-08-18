@@ -1,0 +1,27 @@
+name: halo.discovery.p1
+description: |-
+  Halo Lifecycle — Discovery (part 1).
+  Compiled from halo v1 (payloadSchemaVersion 1). Build output — do not edit.
+provider: claude
+model: sonnet
+nodes:
+  - id: discovery/deep-research
+    prompt: |-
+      Run the "deep-research" Action of this lifecycle.
+      Follow the `deep-research` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `research-log` artifact (Document).
+      Owner role: BA (`ba`).
+    skills:
+      - deep-research
+    output_type: document
+  - id: discovery/discovery-brief
+    depends_on:
+      - discovery/deep-research
+    prompt: |-
+      Run the "discovery-brief" Action of this lifecycle.
+      Follow the `discovery-brief` skill — it is preloaded on this node and states the procedure and the output contract.
+      Produce the `discovery-brief` artifact (Document).
+      Owner role: PO (`po`).
+    skills:
+      - discovery-brief
+    output_type: document
